@@ -11,6 +11,16 @@ function App() {
   const [currentMode, setCurrentMode] = useState('home');
   const [progress, setProgress] = useState(0);
   const [isMuted, setIsMuted] = useState(soundManager.isMuted);
+  const [showSplash, setShowSplash] = useState(true);
+  const [isFading, setIsFading] = useState(false);
+
+  useEffect(() => {
+    if (showSplash) {
+      const fadeTimer = setTimeout(() => setIsFading(true), 1500); // Wait 1.5s
+      const hideTimer = setTimeout(() => setShowSplash(false), 2000); // Fade out 0.5s then hide
+      return () => { clearTimeout(fadeTimer); clearTimeout(hideTimer); };
+    }
+  }, [showSplash]);
 
   const toggleSound = () => {
     soundManager.init(); // Initialize audio context on first user interaction
@@ -57,6 +67,12 @@ function App() {
 
   return (
     <>
+      {showSplash && (
+        <div className={`splash-screen ${isFading ? 'fade-out' : ''}`}>
+          <img src="/splash.png" alt="구구수학 스플래시" className="splash-logo animate-bounce-jelly" />
+        </div>
+      )}
+
       <div className="app-container">
         {/* Progress Bar (Thin 1px Line) */}
         <div className="progress-bar-container">
