@@ -265,10 +265,13 @@ const styles = {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
+        justifyContent: 'center',
+        height: '90px' // Match slot height
     },
     numberText: {
         fontSize: '4.5rem',
-        color: 'var(--text-main)'
+        color: 'var(--text-main)',
+        lineHeight: 1
     },
     operator: {
         fontSize: '3.5rem',

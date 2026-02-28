@@ -204,12 +204,15 @@ const styles = {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: '0.8rem',
-        minWidth: '70px'
+        justifyContent: 'center',
+        position: 'relative',
+        minWidth: '70px',
+        height: '90px' // Match slot height for perfect alignment
     },
     numberText: {
         fontSize: '4rem',
         color: 'var(--text-main)',
+        lineHeight: 1
     },
     operator: {
         fontSize: '3rem',
@@ -221,7 +224,10 @@ const styles = {
         flexWrap: 'wrap',
         gap: '6px',
         width: '70px',
-        justifyContent: 'center'
+        justifyContent: 'center',
+        position: 'absolute',
+        top: '100%',
+        marginTop: '0.5rem'
     },
     dot: {
         width: '12px',
