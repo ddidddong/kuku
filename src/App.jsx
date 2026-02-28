@@ -4,11 +4,20 @@ import AdditionMode from './components/AdditionMode';
 import MultiplicationMode from './components/MultiplicationMode';
 import BingoMode from './components/BingoMode';
 import CanvasMode from './components/CanvasMode';
+import { soundManager } from './utils/soundManager';
 
 function App() {
   // 'home', 'addition', 'multiplication', 'bingo', 'canvas'
   const [currentMode, setCurrentMode] = useState('home');
   const [progress, setProgress] = useState(0);
+  const [isMuted, setIsMuted] = useState(soundManager.isMuted);
+
+  const toggleSound = () => {
+    soundManager.init(); // Initialize audio context on first user interaction
+    const newMuted = !isMuted;
+    soundManager.setMuted(newMuted);
+    setIsMuted(newMuted);
+  };
 
   // Mock progress simulation for demonstration
   useEffect(() => {
@@ -57,15 +66,25 @@ function App() {
         {/* Sticky GNB */}
         <div className="sticky-gnb">
           <div className="title font-number">{getPageTitle()}</div>
-          {currentMode !== 'home' && (
+          <div style={{ display: 'flex', gap: '8px' }}>
             <button
               className="btn-flat"
-              style={{ width: '36px', height: '36px', display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: '1.2rem', paddingBottom: '2px', backgroundColor: 'var(--color-pastel-pink)', borderColor: 'var(--text-main)', borderRadius: '12px' }}
-              onClick={() => setCurrentMode('home')}
+              style={{ width: '36px', height: '36px', display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: '1.2rem', paddingBottom: '2px', backgroundColor: '#fff', borderColor: 'var(--text-main)', borderRadius: '12px' }}
+              onClick={toggleSound}
+              title={isMuted ? "소리 켜기" : "소리 끄기"}
             >
-              ×
+              {isMuted ? '🔇' : '🔊'}
             </button>
-          )}
+            {currentMode !== 'home' && (
+              <button
+                className="btn-flat"
+                style={{ width: '36px', height: '36px', display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: '1.2rem', paddingBottom: '2px', backgroundColor: 'var(--color-pastel-pink)', borderColor: 'var(--text-main)', borderRadius: '12px' }}
+                onClick={() => setCurrentMode('home')}
+              >
+                ×
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Main Content Area */}

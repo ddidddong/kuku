@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { soundManager } from '../utils/soundManager';
 
 export default function MultiplicationMode({ onBack }) {
     const [level, setLevel] = useState(2); // table 2~9
@@ -37,12 +38,14 @@ export default function MultiplicationMode({ onBack }) {
         if (isCorrect) return; // already solved
         setAnswer(num);
         if (num === num1 * num2) {
+            soundManager.playCorrect();
             setIsCorrect(true);
             setShowOk(true); // Trigger fast OK popup
             setTimeout(() => {
                 generateQuestion();
             }, 800); // 0.8s fast tempo
         } else {
+            soundManager.playWrong();
             setIsCorrect(false);
             setTimeout(() => setAnswer(''), 500);
         }

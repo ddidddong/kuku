@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { soundManager } from '../utils/soundManager';
 
 export default function AdditionMode({ onBack }) {
     const [level, setLevel] = useState(1); // 1: <10, 2: >10, 3: carry
@@ -45,12 +46,14 @@ export default function AdditionMode({ onBack }) {
         if (isCorrect) return; // already solved
         setAnswer(num);
         if (num === num1 + num2) {
+            soundManager.playCorrect();
             setIsCorrect(true);
             setShowOk(true); // Trigger fast OK popup
             setTimeout(() => {
                 generateQuestion();
             }, 800); // Fast tempo
         } else {
+            soundManager.playWrong();
             setIsCorrect(false);
             setTimeout(() => setAnswer(''), 500);
         }

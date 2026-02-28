@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { soundManager } from '../utils/soundManager';
 
 export default function BingoMode({ onBack }) {
     const [grid, setGrid] = useState([]); // 9 items { id, value, isMatched }
@@ -54,10 +55,12 @@ export default function BingoMode({ onBack }) {
 
         if (cell.value === currentQuestion.answer) {
             // Correct - Fast Reaction
+            soundManager.playCorrect();
             const newGrid = grid.map(c => c.id === cell.id ? { ...c, isMatched: true } : c);
             setGrid(newGrid);
 
             if (checkBingo(newGrid)) {
+                soundManager.playBingo();
                 setIsBingo(true);
             } else {
                 // Next question based on unmatched
@@ -80,6 +83,7 @@ export default function BingoMode({ onBack }) {
             }
         } else {
             // Wrong
+            soundManager.playWrong();
             setWrongCell(cell.id);
             setTimeout(() => setWrongCell(null), 400);
         }
