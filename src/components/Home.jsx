@@ -4,13 +4,13 @@ export default function Home({ onSelectMode }) {
     return (
         <div style={styles.container} className="animate-pop-fast">
             <div style={styles.header}>
-                {/* 젤리 블롭 캐릭터 느낌의 단순형 타이틀 로고 장식 */}
-                <div style={styles.logoBlob} className="animate-bounce-jelly">
-                    <div style={styles.eyeLeft}></div>
-                    <div style={styles.eyeRight}></div>
-                    <div style={styles.mouth}></div>
-                </div>
-                <h1 style={styles.title}>구구수학</h1>
+                {/* 3D Clay 로고 이미지 적용 */}
+                <img
+                    src="/logo.png"
+                    alt="구구수학 3D 로고"
+                    style={styles.mainLogo}
+                    className="animate-bounce-jelly"
+                />
                 <p style={styles.subtitle}>귀여운 캐릭터들과 덧셈, 곱셈 놀이</p>
             </div>
 
@@ -104,35 +104,12 @@ const styles = {
         flexDirection: 'column',
         alignItems: 'center'
     },
-    logoBlob: {
-        width: '80px',
-        height: '70px',
-        backgroundColor: 'var(--color-point-magenta)',
-        borderRadius: '50% 40% 60% 45%', // Blob shape
+    mainLogo: {
+        width: '80%',
+        maxWidth: '300px',
+        height: 'auto',
         marginBottom: '1rem',
-        position: 'relative',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        border: '3px solid var(--border-color)',
-        boxShadow: 'var(--shadow-flat)'
-    },
-    eyeLeft: {
-        width: '10px', height: '10px', backgroundColor: '#fff', borderRadius: '50%', position: 'absolute', left: '20px', top: '25px', border: '2px solid #333'
-    },
-    eyeRight: {
-        width: '10px', height: '10px', backgroundColor: '#fff', borderRadius: '50%', position: 'absolute', right: '20px', top: '25px', border: '2px solid #333'
-    },
-    mouth: {
-        width: '16px', height: '8px', backgroundColor: '#333', borderRadius: '0 0 16px 16px', position: 'absolute', bottom: '15px'
-    },
-    title: {
-        fontSize: '2.5rem',
-        color: 'var(--text-main)',
-        marginBottom: '0.2rem',
-        fontWeight: '900',
-        letterSpacing: '-1.5px',
-        textShadow: '2px 2px 0px #fff'
+        filter: 'drop-shadow(3px 3px 0px rgba(0,0,0,0.1))'
     },
     subtitle: {
         color: 'var(--text-muted)',
