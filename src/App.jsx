@@ -70,8 +70,8 @@ function App() {
       {showSplash && (
         <div className={`splash-screen ${isFading ? 'fade-out' : ''}`}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.2rem' }}>
-            <img src="/logo-character.png" alt="구구수학 캐릭터" style={{ width: '120px', filter: 'drop-shadow(4px 4px 0px rgba(0,0,0,0.15))' }} className="animate-bounce-jelly" />
-            <img src="/logo-text.png" alt="구구수학 스플래시 텍스트" className="splash-logo" />
+            <img src="logo-character.png" alt="구구수학 캐릭터" style={{ width: '120px', filter: 'drop-shadow(4px 4px 0px rgba(0,0,0,0.15))' }} className="animate-bounce-jelly" />
+            <img src="logo-text.png" alt="구구수학 스플래시 텍스트" className="splash-logo" />
           </div>
         </div>
       )}

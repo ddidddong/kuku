@@ -6,13 +6,13 @@ export default function Home({ onSelectMode }) {
             <div style={styles.header}>
                 {/* 3D Clay 로고 이미지 적용 */}
                 <img
-                    src="/logo-character.png"
+                    src="logo-character.png"
                     alt="구구수학 캐릭터"
                     style={{ width: '80px', marginBottom: '10px', filter: 'drop-shadow(3px 3px 0px rgba(0,0,0,0.15))', transformOrigin: 'bottom center' }}
                     className="animate-bounce-jelly"
                 />
                 <img
-                    src="/logo-text.png"
+                    src="logo-text.png"
                     alt="구구수학 3D 텍스트 로고"
                     style={styles.mainLogo}
                 />
