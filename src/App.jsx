@@ -59,8 +59,8 @@ function App() {
           <div className="title font-number">{getPageTitle()}</div>
           {currentMode !== 'home' && (
             <button
-              className="btn-neumorph"
-              style={{ width: '36px', height: '36px', display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: '1.2rem', paddingBottom: '2px' }}
+              className="btn-flat"
+              style={{ width: '36px', height: '36px', display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: '1.2rem', paddingBottom: '2px', backgroundColor: 'var(--color-pastel-pink)', borderColor: 'var(--text-main)', borderRadius: '12px' }}
               onClick={() => setCurrentMode('home')}
             >
               ×

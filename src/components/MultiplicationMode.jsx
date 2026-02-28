@@ -7,6 +7,7 @@ export default function MultiplicationMode({ onBack }) {
     const [answer, setAnswer] = useState('');
     const [isCorrect, setIsCorrect] = useState(null);
     const [options, setOptions] = useState([]);
+    const [showOk, setShowOk] = useState(false);
 
     const generateQuestion = (forcedLevel) => {
         const activeLevel = forcedLevel || level;
@@ -16,6 +17,7 @@ export default function MultiplicationMode({ onBack }) {
         setNum2(n2);
         setAnswer('');
         setIsCorrect(null);
+        setShowOk(false);
 
         // Generate choices
         const correctAns = n1 * n2;
@@ -36,25 +38,25 @@ export default function MultiplicationMode({ onBack }) {
         setAnswer(num);
         if (num === num1 * num2) {
             setIsCorrect(true);
+            setShowOk(true); // Trigger fast OK popup
             setTimeout(() => {
                 generateQuestion();
-            }, 1500);
+            }, 800); // 0.8s fast tempo
         } else {
             setIsCorrect(false);
-            setTimeout(() => setAnswer(''), 800);
+            setTimeout(() => setAnswer(''), 500);
         }
     };
 
-    // Render Baskets and Apples (Soft Minimal Line Art)
+    // Render Flat Fill Baskets and Apples
     const renderVisuals = () => {
-        // limit rows to avoid spilling, visual metaphor for N x M
         const displayGroups = Math.min(num2, 9);
         const dotsPerGroup = Math.min(num1, 9);
 
         return (
             <div style={styles.visualContainer}>
                 {Array.from({ length: displayGroups }).map((_, i) => (
-                    <div key={i} style={styles.basket} className="animate-pop-subtle">
+                    <div key={i} style={styles.basket} className="animate-pop-fast">
                         <div style={styles.applesContainer}>
                             {Array.from({ length: dotsPerGroup }).map((_, j) => (
                                 <div key={j} style={styles.apple} />
@@ -68,12 +70,21 @@ export default function MultiplicationMode({ onBack }) {
 
     return (
         <div style={styles.container}>
+            {/* Action Feedback OK Popup! */}
+            {showOk && (
+                <div style={styles.okPopup} className="animate-pop-fast">
+                    <div style={styles.okBlob}>
+                        <span style={styles.okText}>OK!</span>
+                    </div>
+                </div>
+            )}
+
             {/* Table Selector */}
             <div style={styles.tableSelector}>
                 {[2, 3, 4, 5, 6, 7, 8, 9].map((tbl) => (
                     <button
                         key={tbl}
-                        className={`btn-neumorph ${level === tbl ? 'active' : ''}`}
+                        className={`btn-flat ${level === tbl ? 'active' : ''}`}
                         style={level === tbl ? styles.tableBtnActive : styles.tableBtn}
                         onClick={() => setLevel(tbl)}
                     >
@@ -92,32 +103,35 @@ export default function MultiplicationMode({ onBack }) {
 
                 <div style={styles.equationRow}>
                     <div style={styles.numberBox}>
-                        <span className="font-number" style={styles.numberText}>{num1}</span>
+                        <span className="font-number" style={{ ...styles.numberText, color: 'var(--color-point-magenta)' }}>{num1}</span>
                     </div>
 
                     <span style={styles.operator}>×</span>
 
                     <div style={styles.numberBox}>
-                        <span className="font-number" style={styles.numberText}>{num2}</span>
+                        <span className="font-number" style={{ ...styles.numberText, color: 'var(--color-pastel-purple)' }}>{num2}</span>
                     </div>
 
                     <span style={styles.operator}>=</span>
 
-                    <div style={{ ...styles.slot, ...(isCorrect === true ? styles.slotCorrect : isCorrect === false ? styles.slotWrong : {}) }} className="slot-neumorph">
-                        <span className="font-number" style={{ ...styles.numberText, color: isCorrect ? 'var(--color-semantic-mint)' : isCorrect === false ? 'var(--color-semantic-coral)' : 'var(--color-point-blue)' }}>
-                            {answer !== '' ? answer : '?'}
-                        </span>
+                    <div style={{ ...styles.slot, ...(isCorrect === false ? styles.slotWrong : {}) }} className="slot-flat">
+                        {answer !== '' && (
+                            <div className="btn-flat animate-pop-fast" style={{ ...styles.optionChip, width: '100%', height: '100%', backgroundColor: isCorrect ? 'var(--color-point-mint)' : isCorrect === false ? 'var(--color-point-coral)' : 'var(--color-pastel-green)' }}>
+                                <span className="font-number">{answer}</span>
+                            </div>
+                        )}
+                        {answer === '' && <span className="font-number" style={styles.questionMark}>?</span>}
                     </div>
                 </div>
             </div>
 
-            {/* Card & Slot UI (Bottom Options) */}
+            {/* Card UI (Bottom Options) */}
             <div style={styles.optionsArea}>
                 {options.map((opt, i) => (
                     <button
                         key={i}
-                        className="btn-neumorph"
-                        style={styles.optionChip}
+                        className="btn-flat"
+                        style={{ ...styles.optionChip, backgroundColor: 'var(--color-pastel-green)' }}
                         onClick={() => handleSelectOption(opt)}
                     >
                         <span className="font-number">{opt}</span>
@@ -133,6 +147,32 @@ const styles = {
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
+        position: 'relative'
+    },
+    okPopup: {
+        position: 'absolute',
+        top: '40%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        zIndex: 100,
+        pointerEvents: 'none'
+    },
+    okBlob: {
+        backgroundColor: 'var(--color-point-mint)',
+        border: '4px solid var(--border-color)',
+        borderRadius: '50% 40% 60% 45%', // Blob shape
+        padding: '1.2rem 2.5rem',
+        boxShadow: 'var(--shadow-flat)',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    okText: {
+        fontFamily: 'Jua, sans-serif',
+        fontSize: '4.5rem',
+        color: '#fff',
+        textShadow: '4px 4px 0px var(--border-color)',
+        transform: 'rotate(5deg)'
     },
     tableSelector: {
         display: 'flex',
@@ -141,21 +181,22 @@ const styles = {
         overflowX: 'auto',
         msOverflowStyle: 'none',
         scrollbarWidth: 'none',
+        WebkitOverflowScrolling: 'touch'
     },
     tableBtn: {
         padding: '0.5rem 1rem',
-        fontSize: '0.9rem',
-        fontWeight: 'bold',
-        color: 'var(--text-muted)',
+        fontSize: '1rem',
+        color: 'var(--text-main)',
+        backgroundColor: '#fff',
         whiteSpace: 'nowrap'
     },
     tableBtnActive: {
         padding: '0.5rem 1rem',
-        fontSize: '0.9rem',
-        fontWeight: 'bold',
-        color: 'var(--color-point-blue)',
-        boxShadow: 'var(--shadow-neumorph-in)',
-        borderColor: 'transparent',
+        fontSize: '1rem',
+        color: 'var(--text-main)',
+        backgroundColor: 'var(--color-pastel-purple)',
+        transform: 'translate(3px, 3px)',
+        boxShadow: 'var(--shadow-flat-active)',
         whiteSpace: 'nowrap'
     },
     playArea: {
@@ -182,16 +223,17 @@ const styles = {
         maxWidth: '400px'
     },
     basket: {
-        width: '45px',
-        height: '40px',
-        border: 'var(--border-thin)',
-        borderTop: 'none',
-        borderRadius: '0 0 16px 16px',
+        width: '50px',
+        height: '45px',
+        backgroundColor: 'var(--color-pastel-orange)', // Flat filled color
+        border: '3px solid var(--border-color)',
+        borderRadius: '10px 10px 24px 24px',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'flex-end',
-        paddingBottom: '4px',
-        position: 'relative'
+        paddingBottom: '8px',
+        position: 'relative',
+        boxShadow: 'inset 0 -8px 0 rgba(0,0,0,0.1)' // inner depth to look like a toy bin
     },
     applesContainer: {
         display: 'flex',
@@ -202,10 +244,11 @@ const styles = {
         padding: '0 4px'
     },
     apple: {
-        width: '8px',
-        height: '8px',
+        width: '10px',
+        height: '10px',
         borderRadius: '50%',
-        backgroundColor: 'var(--color-semantic-coral)'
+        backgroundColor: 'var(--color-point-magenta)', // vivid red apples
+        border: '1.5px solid var(--border-color)'
     },
     equationRow: {
         display: 'flex',
@@ -221,46 +264,47 @@ const styles = {
         alignItems: 'center',
     },
     numberText: {
-        fontSize: '3.5rem',
+        fontSize: '4.5rem',
         color: 'var(--text-main)',
+        WebkitTextStroke: '2px var(--border-color)'
     },
     operator: {
-        fontSize: '2.5rem',
-        color: 'var(--text-muted)',
-        fontWeight: '300'
+        fontSize: '3.5rem',
+        color: 'var(--border-color)',
+        fontWeight: '900'
     },
     slot: {
-        width: '80px',
+        width: '90px',
         height: '90px',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        transition: 'all 0.3s ease'
-    },
-    slotCorrect: {
-        borderColor: 'var(--color-semantic-mint)',
-        backgroundColor: 'rgba(72,197,168,0.05)'
+        position: 'relative'
     },
     slotWrong: {
-        borderColor: 'var(--color-semantic-coral)',
-        backgroundColor: 'rgba(255,138,138,0.05)',
-        animation: 'bounce-subtle 0.3s ease'
+        animation: 'bounce-jelly 0.3s ease'
+    },
+    questionMark: {
+        color: 'var(--text-muted)',
+        fontSize: '3rem',
+        opacity: 0.5
     },
     optionsArea: {
         display: 'flex',
         justifyContent: 'center',
         gap: '1.2rem',
         padding: '2rem',
-        borderTop: '1.5px solid var(--line-color)',
-        backgroundColor: 'rgba(249, 249, 247, 0.5)'
+        borderTop: 'var(--border-width) solid var(--border-color)',
+        backgroundColor: 'rgba(255,255,255,0.8)'
     },
     optionChip: {
-        width: '65px',
-        height: '65px',
-        fontSize: '2rem',
+        width: '75px',
+        height: '75px',
+        fontSize: '2.5rem',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        color: 'var(--color-point-blue)',
+        color: 'var(--text-main)',
+        WebkitTextStroke: '1px #fff'
     }
 };

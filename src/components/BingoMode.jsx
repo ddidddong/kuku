@@ -29,7 +29,6 @@ export default function BingoMode({ onBack }) {
         })).sort(() => Math.random() - 0.5);
 
         setGrid(gridData);
-        // pick random question from unmatched
         setCurrentQuestion(questionsPool[Math.floor(Math.random() * questionsPool.length)]);
         setIsBingo(false);
     };
@@ -54,7 +53,7 @@ export default function BingoMode({ onBack }) {
         if (isBingo || cell.isMatched) return;
 
         if (cell.value === currentQuestion.answer) {
-            // Correct!
+            // Correct - Fast Reaction
             const newGrid = grid.map(c => c.id === cell.id ? { ...c, isMatched: true } : c);
             setGrid(newGrid);
 
@@ -65,8 +64,6 @@ export default function BingoMode({ onBack }) {
                 const unmatched = newGrid.filter(c => !c.isMatched);
                 if (unmatched.length > 0) {
                     const target = unmatched[Math.floor(Math.random() * unmatched.length)];
-                    // reverse find a multiplication for this target
-                    // for simplicity just find factors
                     let n1 = 2;
                     let n2 = target.value / 2;
                     for (let i = 2; i <= 9; i++) {
@@ -78,48 +75,49 @@ export default function BingoMode({ onBack }) {
                     }
                     setTimeout(() => {
                         setCurrentQuestion({ text: `${n1} × ${n2}`, answer: target.value });
-                    }, 500);
+                    }, 400); // Super fast 0.4s 
                 }
             }
         } else {
             // Wrong
             setWrongCell(cell.id);
-            setTimeout(() => setWrongCell(null), 500);
+            setTimeout(() => setWrongCell(null), 400);
         }
     };
 
     return (
         <div style={styles.container}>
-            {/* White Confetti Overlay */}
+            {/* Vivid Confetti Overlay */}
             {isBingo && (
-                <div className="confetti-overlay">
-                    {Array.from({ length: 50 }).map((_, i) => {
+                <div className="confetti-overlay" style={{ zIndex: 1000 }}>
+                    {Array.from({ length: 100 }).map((_, i) => {
+                        const colors = ['var(--color-point-magenta)', 'var(--color-pastel-pink)', 'var(--color-point-yellow)', 'var(--color-pastel-green)', 'var(--color-pastel-purple)'];
                         const style = {
                             position: 'absolute',
-                            width: '8px',
-                            height: '8px',
-                            backgroundColor: '#fff',
-                            top: '-10px',
+                            width: '12px',
+                            height: '12px',
+                            backgroundColor: colors[i % colors.length],
+                            borderRadius: i % 2 === 0 ? '50%' : '0',
+                            top: '-20px',
                             left: `${Math.random() * 100}%`,
-                            opacity: Math.random() + 0.5,
+                            opacity: 1,
                             transform: `rotate(${Math.random() * 360}deg)`,
-                            animation: `fall ${Math.random() * 3 + 2}s linear forwards`
+                            animation: `fall-fast ${Math.random() * 2 + 1}s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards`
                         };
                         return <div key={i} style={style} />;
                     })}
                     <style>{`
-                        @keyframes fall {
-                            to { transform: translateY(100vh) rotate(720deg); }
+                        @keyframes fall-fast {
+                            to { transform: translateY(100vh) rotate(1080deg); opacity: 0; }
                         }
                     `}</style>
                 </div>
             )}
 
             <div style={styles.questionArea}>
-                <h3 style={styles.missionText}>이 숫자를 맞춰보세요!</h3>
-                <div className="slot-neumorph" style={styles.questionBox}>
+                <div className="flat-card" style={styles.questionBox}>
                     <span className="font-number" style={styles.questionValue}>
-                        {isBingo ? '🎉 빙고!' : currentQuestion?.text || '...'}
+                        {isBingo ? '빙고 완성!' : currentQuestion?.text || '...'}
                     </span>
                 </div>
             </div>
@@ -129,7 +127,7 @@ export default function BingoMode({ onBack }) {
                     {grid.map(cell => (
                         <button
                             key={cell.id}
-                            className="btn-neumorph"
+                            className="btn-flat"
                             style={{
                                 ...styles.cellBtn,
                                 ...(cell.isMatched ? styles.cellMatched : {}),
@@ -137,20 +135,21 @@ export default function BingoMode({ onBack }) {
                             }}
                             onClick={() => handleCellClick(cell)}
                         >
-                            <span className="font-number" style={{
-                                color: cell.isMatched ? '#fff' : 'var(--color-point-blue)',
-                                fontSize: '2.5rem'
-                            }}>
-                                {cell.value}
-                            </span>
+                            {cell.isMatched ? (
+                                <div className="animate-pop-fast" style={styles.stampIcon}>⭐</div>
+                            ) : (
+                                <span className="font-number" style={styles.cellText}>
+                                    {cell.value}
+                                </span>
+                            )}
                         </button>
                     ))}
                 </div>
             </div>
 
             {isBingo && (
-                <div style={{ textAlign: 'center', padding: '2rem' }}>
-                    <button className="btn-neumorph" style={styles.replayBtn} onClick={initGame}>
+                <div style={{ textAlign: 'center', padding: '1rem', zIndex: 10 }}>
+                    <button className="btn-flat animate-bounce-jelly" style={styles.replayBtn} onClick={initGame}>
                         다시 하기
                     </button>
                 </div>
@@ -166,66 +165,71 @@ const styles = {
         flexDirection: 'column',
     },
     questionArea: {
-        padding: '2rem',
+        padding: '2rem 2rem 1rem 2rem',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: '1rem'
-    },
-    missionText: {
-        fontSize: '1.2rem',
-        color: 'var(--text-muted)',
-        fontWeight: 'bold'
     },
     questionBox: {
-        padding: '1.5rem 3rem',
+        padding: '1rem 3rem',
+        backgroundColor: 'var(--color-pastel-pink)',
         display: 'flex',
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
+        transform: 'rotate(-2deg)'
     },
     questionValue: {
-        fontSize: '3rem',
+        fontSize: '3.5rem',
         color: 'var(--text-main)',
-        letterSpacing: '2px'
+        WebkitTextStroke: '2px var(--border-color)'
     },
     boardArea: {
         flex: 1,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: '1rem'
+        padding: '0 1rem 2rem 1rem'
     },
     grid: {
         display: 'grid',
         gridTemplateColumns: 'repeat(3, 1fr)',
-        gap: '1.2rem',
-        padding: '2rem',
-        backgroundColor: 'rgba(255,255,255,0.4)',
-        borderRadius: 'var(--radius-lg)',
-        border: 'var(--border-thin)'
+        gap: '0.8rem',
+        padding: '1.5rem',
+        backgroundColor: 'var(--color-pastel-purple)',
+        borderRadius: 'var(--border-radius-lg)',
+        border: '4px solid var(--border-color)',
+        boxShadow: 'var(--shadow-flat)'
     },
     cellBtn: {
-        width: '80px',
-        height: '80px',
+        width: '90px',
+        height: '90px',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        transition: 'all 0.3s ease'
+        backgroundColor: '#fff'
+    },
+    cellText: {
+        fontSize: '3rem',
+        color: 'var(--text-main)',
+        WebkitTextStroke: '1.5px var(--border-color)'
     },
     cellMatched: {
-        backgroundColor: 'var(--color-semantic-mint)',
-        boxShadow: 'var(--shadow-neumorph-in)',
-        border: 'none',
-        transform: 'scale(0.95)'
+        backgroundColor: 'var(--color-point-yellow)',
+        border: '3px solid var(--border-color)',
+        transform: 'scale(0.95)',
+        boxShadow: 'inset 4px 4px 0px rgba(0,0,0,0.1)'
+    },
+    stampIcon: {
+        fontSize: '4rem',
+        WebkitTextStroke: '3px var(--color-point-magenta)'
     },
     cellWrong: {
-        backgroundColor: 'var(--color-semantic-coral)',
-        animation: 'bounce-subtle 0.3s ease'
+        backgroundColor: 'var(--color-point-coral)',
+        animation: 'bounce-jelly 0.3s ease'
     },
     replayBtn: {
-        padding: '1rem 2rem',
-        fontSize: '1.2rem',
-        fontWeight: 'bold',
-        color: 'var(--color-point-orange)'
+        padding: '1rem 2.5rem',
+        fontSize: '1.5rem',
+        backgroundColor: 'var(--color-point-yellow)'
     }
 };

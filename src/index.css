@@ -1,37 +1,44 @@
-@import url('https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@700;800;900&display=swap');
 
 :root {
-  /* Paper & Point Soft Minimal Palette */
-  --bg-paper: #F9F9F7;
-  --bg-paper-alt: #F0F0EC;
-  --bg-paper-dark: #E2E2DE;
+  /* Cute Pastel Flat UI Palette */
+  --bg-app: #FFFDF7;
+  /* Warm creamy off-white for main container */
+  --bg-outer: #EFEFEF;
+  /* Light grey for the window behind */
 
-  --color-point-orange: #FF6B35;
-  --color-point-blue: #2A62FF;
+  /* Pastel Blob Colors (Muted but vivid enough for kids) */
+  --color-pastel-pink: #FFBCE2;
+  --color-pastel-purple: #D2A8D9;
+  --color-pastel-green: #A8E6B1;
+  --color-pastel-orange: #FFB8A1;
 
-  --color-semantic-mint: #48C5A8;
-  --color-semantic-coral: #FF8A8A;
+  /* Vivid Point Colors (High contrast impact) */
+  --color-point-magenta: #CE0075;
+  --color-point-yellow: #DED149;
+  --color-point-mint: #50B47A;
+  /* Success/OK */
+  --color-point-coral: #F4849B;
+  /* Error */
 
-  --text-main: #2D2D2A;
-  --text-muted: #8E8D8A;
-  --line-color: #D1D1CD;
+  --text-main: #222222;
+  /* Very dark for extreme contrast */
+  --text-muted: #777777;
+  /* For subtitles */
 
   --font-main: 'Nunito', sans-serif;
   --font-number: 'Jua', sans-serif;
 
-  /* Soft Minimal Shadows & Neumorphism */
-  --shadow-soft: 0 4px 12px rgba(45, 45, 42, 0.04);
-  --shadow-neumorph-out: 4px 4px 10px rgba(209, 209, 205, 0.4), -4px -4px 10px rgba(255, 255, 255, 0.8);
-  --shadow-neumorph-in: inset 3px 3px 6px rgba(209, 209, 205, 0.4), inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+  /* Retro Flat Toy Styling */
+  --border-width: 3px;
+  --border-color: #333333;
+  --border-radius-sm: 12px;
+  --border-radius-md: 24px;
+  --border-radius-lg: 32px;
+  --border-radius-full: 9999px;
 
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-full: 9999px;
-
-  /* Hard Border for specific pop items if needed */
-  --border-thin: 1.5px solid var(--line-color);
-  --border-thick: 3px solid var(--text-main);
+  --shadow-flat: 4px 4px 0px rgba(0, 0, 0, 0.15);
+  --shadow-flat-active: 1px 1px 0px rgba(0, 0, 0, 0.15);
 }
 
 * {
@@ -44,8 +51,7 @@
 
 body {
   font-family: var(--font-main);
-  background-color: #EDEDE8;
-  /* Darker backplate behind the 600px app */
+  background-color: var(--bg-outer);
   color: var(--text-main);
   line-height: 1.5;
   min-height: 100vh;
@@ -60,31 +66,62 @@ body {
   vertical-align: middle;
 }
 
-/* Base button reset for Neumorphism touches */
+/* Base button reset */
 button {
   font-family: inherit;
   border: none;
   cursor: pointer;
   outline: none;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Global App Container */
+/* Flat Card Utility */
+.flat-card {
+  background-color: #FFFFFF;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-flat);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+/* Base Flat Button Effect */
+.btn-flat {
+  background-color: #FFFFFF;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--border-radius-full);
+  box-shadow: var(--shadow-flat);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.btn-flat:active {
+  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-flat-active);
+}
+
+/* Flat Slot (Holes to place cards) */
+.slot-flat {
+  background-color: rgba(0, 0, 0, 0.03);
+  border: 4px dashed var(--border-color);
+  border-radius: var(--border-radius-md);
+}
+
+/* App Container */
 .app-container {
   width: 100%;
   min-width: 600px;
   max-width: 600px;
   height: 100vh;
   max-height: 850px;
-  background-color: var(--bg-paper);
+  background-color: var(--bg-app);
   position: relative;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--border-radius-lg);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 /* Sticky GNB */
@@ -94,10 +131,9 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 2rem;
-  background-color: rgba(249, 249, 247, 0.85);
-  backdrop-filter: blur(8px);
-  border-bottom: var(--border-thin);
+  padding: 0 1.5rem;
+  background-color: rgba(255, 253, 247, 0.9);
+  border-bottom: var(--border-width) solid var(--border-color);
   position: absolute;
   top: 0;
   left: 0;
@@ -111,83 +147,40 @@ button {
   color: var(--text-main);
 }
 
-/* Progress Bar (Thin 1px Line) */
+/* Bold Progress Bar */
 .progress-bar-container {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 2px;
-  background-color: var(--bg-paper-dark);
+  height: 8px;
+  /* Thicker for kids aesthetics */
+  background-color: rgba(0, 0, 0, 0.1);
   z-index: 51;
+  border-bottom: 2px solid var(--border-color);
 }
 
 .progress-bar-fill {
   height: 100%;
-  background-color: var(--color-point-blue);
-  transition: width 0.4s ease-out;
+  background-color: var(--color-point-magenta);
+  transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Neumorphism specific utilities */
-.btn-neumorph {
-  background: var(--bg-paper);
-  box-shadow: var(--shadow-neumorph-out);
-  border: var(--border-thin);
-  color: var(--text-main);
-  border-radius: var(--radius-full);
-}
-
-.btn-neumorph:active {
-  box-shadow: var(--shadow-neumorph-in);
-  border-color: transparent;
-}
-
-.slot-neumorph {
-  background: var(--bg-paper);
-  box-shadow: var(--shadow-neumorph-in);
-  border-radius: var(--radius-md);
-  border: 1px dashed var(--line-color);
-}
-
-/* Animations - Soft Minimal */
-@keyframes bounce-subtle {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-bounce-subtle {
-  animation: bounce-subtle 1.5s ease-in-out infinite;
-}
-
-@keyframes blink-subtle {
-
-  0%,
-  96%,
-  100% {
-    transform: scaleY(1);
-  }
-
-  98% {
-    transform: scaleY(0.1);
-  }
-}
-
-.animate-blink {
-  animation: blink-subtle 4s infinite;
-  transform-origin: center;
-}
-
-@keyframes pop-subtle {
+/* Ultra Fast Pop-up Animation for Feedback */
+@keyframes pop-up-fast {
   0% {
-    transform: scale(0.95);
+    transform: scale(0.3);
     opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+
+  80% {
+    transform: scale(0.9);
+    opacity: 1;
   }
 
   100% {
@@ -196,8 +189,32 @@ button {
   }
 }
 
-.animate-pop-subtle {
-  animation: pop-subtle 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+.animate-pop-fast {
+  animation: pop-up-fast 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes bounce-jelly {
+
+  0%,
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+
+  25% {
+    transform: scale(1.1, 0.9) translateY(4px);
+  }
+
+  50% {
+    transform: scale(0.9, 1.1) translateY(-10px);
+  }
+
+  75% {
+    transform: scale(1.05, 0.95) translateY(0);
+  }
+}
+
+.animate-bounce-jelly {
+  animation: bounce-jelly 1.2s infinite;
 }
 
 /* Confetti Container */
