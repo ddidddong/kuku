@@ -180,8 +180,7 @@ const styles = {
     },
     questionValue: {
         fontSize: '3.5rem',
-        color: 'var(--text-main)',
-        WebkitTextStroke: '2px var(--border-color)'
+        color: 'var(--text-main)'
     },
     boardArea: {
         flex: 1,
@@ -210,8 +209,7 @@ const styles = {
     },
     cellText: {
         fontSize: '3rem',
-        color: 'var(--text-main)',
-        WebkitTextStroke: '1.5px var(--border-color)'
+        color: 'var(--text-main)'
     },
     cellMatched: {
         backgroundColor: 'var(--color-point-yellow)',

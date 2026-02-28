@@ -265,8 +265,7 @@ const styles = {
     },
     numberText: {
         fontSize: '4.5rem',
-        color: 'var(--text-main)',
-        WebkitTextStroke: '2px var(--border-color)'
+        color: 'var(--text-main)'
     },
     operator: {
         fontSize: '3.5rem',
@@ -304,7 +303,6 @@ const styles = {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        color: 'var(--text-main)',
-        WebkitTextStroke: '1px #fff'
+        color: 'var(--text-main)'
     }
 };

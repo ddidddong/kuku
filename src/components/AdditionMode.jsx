@@ -207,7 +207,6 @@ const styles = {
     numberText: {
         fontSize: '4rem',
         color: 'var(--text-main)',
-        WebkitTextStroke: '2px var(--border-color)' // Flat heavy stroke
     },
     operator: {
         fontSize: '3rem',
@@ -258,7 +257,6 @@ const styles = {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        color: 'var(--text-main)',
-        WebkitTextStroke: '1px #fff'
+        color: 'var(--text-main)'
     }
 };
