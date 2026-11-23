@@ -143,9 +143,8 @@ const styles = {
     blobIcon: {
         width: '50px',
         height: '50px',
-        backgroundColor: 'rgba(255,255,255,0.4)',
+        backgroundColor: 'rgba(255,255,255,0.45)',
         borderRadius: '50% 40% 60% 45%',
-        border: '2px solid var(--border-color)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',

@@ -61,6 +61,9 @@ export default function CanvasMode({ onBack }) {
                     <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
                         <g transform="translate(10, -5)">
                             <path d="M40 0 C70 0 80 30 80 60 C80 90 60 100 40 100 C10 100 0 80 0 50 C0 20 10 0 40 0 Z" fill="var(--color-pastel-pink)" />
+                            <ellipse cx="20" cy="22" rx="7" ry="4" fill="#fff" opacity="0.45" transform="rotate(-30 20 22)" />
+                            <circle cx="17" cy="52" r="5" fill="#FF8FB8" opacity="0.6" />
+                            <circle cx="63" cy="52" r="5" fill="#FF8FB8" opacity="0.6" />
                             <circle cx="25" cy="40" r="4" fill="#333" />
                             <circle cx="55" cy="40" r="4" fill="#333" />
                             <path d="M35 55 Q 40 65 45 55" stroke="#333" strokeWidth="3" strokeLinecap="round" fill="none" />
@@ -72,8 +75,9 @@ export default function CanvasMode({ onBack }) {
                     <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
                         <g transform="translate(15, 10)">
                             <path d="M30 0 C60 -10 70 20 60 50 C50 80 30 90 10 70 C-10 50 -10 10 30 0 Z" fill="var(--color-pastel-purple)" />
-                            <circle cx="20" cy="30" r="5" fill="#fff" stroke="#333" strokeWidth="2" />
-                            <circle cx="45" cy="25" r="5" fill="#fff" stroke="#333" strokeWidth="2" />
+                            <ellipse cx="18" cy="12" rx="6" ry="3.5" fill="#fff" opacity="0.45" transform="rotate(-30 18 12)" />
+                            <circle cx="20" cy="30" r="6" fill="#fff" />
+                            <circle cx="45" cy="25" r="6" fill="#fff" />
                             <circle cx="20" cy="30" r="2" fill="#333" />
                             <circle cx="45" cy="25" r="2" fill="#333" />
                             <circle cx="32" cy="45" r="6" fill="#333" />
@@ -85,6 +89,9 @@ export default function CanvasMode({ onBack }) {
                     <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
                         <g transform="translate(5, 5)">
                             <path d="M50 0 C80 0 90 20 90 50 C90 80 70 100 40 90 C10 80 0 40 20 10 C30 -5 20 0 50 0 Z" fill="var(--color-pastel-green)" />
+                            <ellipse cx="30" cy="20" rx="7" ry="4" fill="#fff" opacity="0.45" transform="rotate(-30 30 20)" />
+                            <circle cx="33" cy="47" r="4.5" fill="#FF9AA8" opacity="0.55" />
+                            <circle cx="73" cy="47" r="4.5" fill="#FF9AA8" opacity="0.55" />
                             <line x1="35" y1="35" x2="45" y2="35" stroke="#333" strokeWidth="3" strokeLinecap="round" />
                             <line x1="60" y1="35" x2="70" y2="35" stroke="#333" strokeWidth="3" strokeLinecap="round" />
                             <path d="M45 50 Q 52 60 60 50" stroke="#333" strokeWidth="3" strokeLinecap="round" fill="none" />
@@ -96,6 +103,7 @@ export default function CanvasMode({ onBack }) {
                     <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
                         <g transform="translate(10, 10)">
                             <path d="M35 10 C60 0 80 20 70 45 C60 70 30 70 10 50 C-10 30 10 20 35 10 Z" fill="var(--color-pastel-orange)" />
+                            <ellipse cx="25" cy="20" rx="6" ry="3.5" fill="#fff" opacity="0.45" transform="rotate(-25 25 20)" />
                             <circle cx="30" cy="35" r="3" fill="#333" />
                             <circle cx="50" cy="35" r="3" fill="#333" />
                             <circle cx="40" cy="45" r="4" fill="#F4849B" />
@@ -107,6 +115,9 @@ export default function CanvasMode({ onBack }) {
                     <svg viewBox="0 0 100 100" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
                         <g transform="translate(20, 15)">
                             <path d="M30 0 C60 0 60 20 60 40 C60 60 40 70 20 60 C0 50 0 20 30 0 Z" fill="var(--color-point-yellow)" />
+                            <ellipse cx="22" cy="10" rx="6" ry="3.5" fill="#fff" opacity="0.5" transform="rotate(-30 22 10)" />
+                            <circle cx="15" cy="30" r="4" fill="#FFB0A0" opacity="0.6" />
+                            <circle cx="55" cy="30" r="4" fill="#FFB0A0" opacity="0.6" />
                             <path d="M20 20 Q 25 15 30 20" stroke="#333" strokeWidth="2" strokeLinecap="round" fill="none" />
                             <path d="M40 20 Q 45 15 50 20" stroke="#333" strokeWidth="2" strokeLinecap="round" fill="none" />
                             <path d="M30 35 Q 35 40 40 35" stroke="#333" strokeWidth="2" strokeLinecap="round" fill="none" />

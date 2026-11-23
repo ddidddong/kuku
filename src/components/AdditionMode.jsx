@@ -151,10 +151,8 @@ const styles = {
     },
     okBlob: {
         backgroundColor: 'var(--color-point-mint)',
-        border: '4px solid var(--border-color)',
         borderRadius: '50% 40% 60% 45%', // Blob shape
         padding: '1rem 2rem',
-        boxShadow: 'var(--shadow-flat)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center'
@@ -163,7 +161,6 @@ const styles = {
         fontFamily: 'Jua, sans-serif',
         fontSize: '4rem',
         color: '#fff',
-        textShadow: '3px 3px 0px var(--border-color)',
         transform: 'rotate(-5deg)'
     },
     levelSelector: {
@@ -232,8 +229,7 @@ const styles = {
     dot: {
         width: '12px',
         height: '12px',
-        borderRadius: '50%',
-        border: '2px solid var(--border-color)' // Bold dots
+        borderRadius: '50%' // Flat solid dots, no outline
     },
     slot: {
         width: '90px',

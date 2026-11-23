@@ -51,20 +51,16 @@ export default function MultiplicationMode({ onBack }) {
         }
     };
 
-    // Render Flat Fill Baskets and Apples
+    // Render flat-illustration baskets, each holding num1 apples
     const renderVisuals = () => {
         const displayGroups = Math.min(num2, 9);
-        const dotsPerGroup = Math.min(num1, 9);
+        const applesPerBasket = Math.min(num1, 9);
 
         return (
             <div style={styles.visualContainer}>
                 {Array.from({ length: displayGroups }).map((_, i) => (
                     <div key={i} style={styles.basket} className="animate-pop-fast">
-                        <div style={styles.applesContainer}>
-                            {Array.from({ length: dotsPerGroup }).map((_, j) => (
-                                <div key={j} style={styles.apple} />
-                            ))}
-                        </div>
+                        <AppleBasket count={applesPerBasket} />
                     </div>
                 ))}
             </div>
@@ -162,10 +158,8 @@ const styles = {
     },
     okBlob: {
         backgroundColor: 'var(--color-point-mint)',
-        border: '4px solid var(--border-color)',
         borderRadius: '50% 40% 60% 45%', // Blob shape
         padding: '1.2rem 2.5rem',
-        boxShadow: 'var(--shadow-flat)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center'
@@ -174,7 +168,6 @@ const styles = {
         fontFamily: 'Jua, sans-serif',
         fontSize: '4.5rem',
         color: '#fff',
-        textShadow: '4px 4px 0px var(--border-color)',
         transform: 'rotate(5deg)'
     },
     tableSelector: {
@@ -226,32 +219,8 @@ const styles = {
         maxWidth: '400px'
     },
     basket: {
-        width: '50px',
-        height: '45px',
-        backgroundColor: 'var(--color-pastel-orange)', // Flat filled color
-        border: '3px solid var(--border-color)',
-        borderRadius: '10px 10px 24px 24px',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'flex-end',
-        paddingBottom: '8px',
-        position: 'relative',
-        boxShadow: 'inset 0 -8px 0 rgba(0,0,0,0.1)' // inner depth to look like a toy bin
-    },
-    applesContainer: {
-        display: 'flex',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        gap: '2px',
-        width: '100%',
-        padding: '0 4px'
-    },
-    apple: {
-        width: '10px',
-        height: '10px',
-        borderRadius: '50%',
-        backgroundColor: 'var(--color-point-magenta)', // vivid red apples
-        border: '1.5px solid var(--border-color)'
+        width: '72px',
+        height: '72px'
     },
     equationRow: {
         display: 'flex',
@@ -312,3 +281,59 @@ const styles = {
         color: 'var(--text-main)'
     }
 };
+
+// Flat illustration palette (no outlines, solid fills)
+const FLAT = {
+    appleRed: '#F2665E',
+    appleShine: '#FF9A8F',
+    leaf: '#5DBB7C',
+    stem: '#8A5A3B',
+    basketBack: '#C98A4E',
+    basketFront: '#E8A863',
+    basketBand: '#D69452',
+    basketRim: '#F5C27F'
+};
+
+// Apple slots stacked as a pyramid: 4 on the bottom, 3 in the middle, 2 on top
+const APPLE_ROWS = [
+    { y: 32, max: 4 },
+    { y: 21, max: 3 },
+    { y: 10, max: 2 }
+];
+
+function getApplePositions(count) {
+    const positions = [];
+    let remaining = count;
+    for (const row of APPLE_ROWS) {
+        const n = Math.min(remaining, row.max);
+        const startX = 32 - ((n - 1) * 12) / 2;
+        for (let k = 0; k < n; k++) positions.push({ x: startX + k * 12, y: row.y });
+        remaining -= n;
+        if (remaining <= 0) break;
+    }
+    return positions;
+}
+
+function AppleBasket({ count }) {
+    const apples = getApplePositions(count);
+    return (
+        <svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+            {/* back of basket */}
+            <path d="M6 36 H58 L54 40 H10 Z" fill={FLAT.basketBack} />
+            {/* apples sit on the rim so every one stays countable */}
+            {apples.map((a, idx) => (
+                <g key={idx} transform={`translate(${a.x} ${a.y})`}>
+                    <circle r="5.5" fill={FLAT.appleRed} />
+                    <circle cx="-2" cy="-2" r="1.6" fill={FLAT.appleShine} />
+                    <rect x="-0.6" y="-8" width="1.2" height="3" rx="0.6" fill={FLAT.stem} />
+                    <ellipse cx="2.3" cy="-6.8" rx="2.3" ry="1.1" fill={FLAT.leaf} transform="rotate(-25 2.3 -6.8)" />
+                </g>
+            ))}
+            {/* front of basket */}
+            <path d="M4 38 H60 L55 58 Q54 62 50 62 H14 Q10 62 9 58 Z" fill={FLAT.basketFront} />
+            <rect x="7" y="46" width="50" height="4" fill={FLAT.basketBand} />
+            <rect x="9" y="54" width="46" height="3" fill={FLAT.basketBand} />
+            <rect x="2" y="36" width="60" height="5" rx="2.5" fill={FLAT.basketRim} />
+        </svg>
+    );
+}
