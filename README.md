@@ -1,16 +1,26 @@
-# React + Vite
+# 구구수학 - 아이와 함께하는 무료 구구단·덧셈 게임
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+👉 **바로 하기: https://ddidddong.github.io/kuku/**
 
-Currently, two official plugins are available:
+구구수학은 초등 저학년 아이를 위한 무료 구구단·덧셈 학습 웹 게임입니다. 설치나 회원가입 없이 PC, 태블릿, 스마트폰 브라우저에서 바로 할 수 있어요.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 놀이 모드
 
-## React Compiler
+- **구구단 톡톡**: 간식과 물건을 묶어 세며 곱셈구구의 원리를 익혀요.
+- **덧셈 팡팡**: 기초 수 개념과 한 자리 수 덧셈을 연습해요.
+- **빙고 챌린지**: 3x3 빙고 타일을 맞추며 계산을 복습해요.
+- **나의 캔버스**: 문제를 풀어 귀여운 캐릭터 친구들을 모아요.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 대상
 
-## Expanding the ESLint configuration
+초등학교 1~3학년 (덧셈, 2학년 곱셈구구, 구구단 복습)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 개발
+
+```bash
+npm install
+npm run dev      # 로컬 실행
+npm run deploy   # GitHub Pages 배포 (gh-pages 브랜치)
+```
+
+React + Vite로 만들었습니다.

@@ -4,6 +4,7 @@ export default function Home({ onSelectMode }) {
     return (
         <div style={styles.container} className="animate-pop-fast">
             <div style={styles.header}>
+                <h1 style={styles.srOnly}>구구수학 - 아이와 함께하는 구구단·덧셈 게임</h1>
                 {/* 3D Clay 로고 이미지 적용 */}
                 <img
                     src="logo-character.png"
@@ -90,6 +91,17 @@ export default function Home({ onSelectMode }) {
 }
 
 const styles = {
+    srOnly: {
+        position: 'absolute',
+        width: '1px',
+        height: '1px',
+        padding: 0,
+        margin: '-1px',
+        overflow: 'hidden',
+        clip: 'rect(0, 0, 0, 0)',
+        whiteSpace: 'nowrap',
+        border: 0
+    },
     container: {
         flex: 1,
         display: 'flex',
