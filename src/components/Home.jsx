@@ -48,7 +48,7 @@ export default function Home({ onSelectMode }) {
                     </div>
                     <div style={styles.buttonText}>
                         <span style={styles.buttonTitle}>구구단 톡톡</span>
-                        <span style={styles.buttonDesc}>바구니에 사과 담기</span>
+                        <span style={styles.buttonDesc}>간식·물건 세며 곱셈하기</span>
                     </div>
                 </button>
 
