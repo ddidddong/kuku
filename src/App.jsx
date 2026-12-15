@@ -107,7 +107,7 @@ function App() {
         </div>
 
         {/* Main Content Area */}
-        <div style={{ flex: 1, paddingTop: '60px', display: 'flex', flexDirection: 'column', backgroundColor: 'transparent' }}>
+        <div className="app-main">
           {renderView()}
         </div>
       </div>

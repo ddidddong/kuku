@@ -49,12 +49,28 @@
   user-select: none;
 }
 
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 body {
   font-family: var(--font-main);
   background-color: var(--bg-outer);
   color: var(--text-main);
   line-height: 1.5;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -111,12 +127,17 @@ button {
   border-radius: var(--border-radius-md);
 }
 
-/* App Container */
+/* App Container
+   --u : 1% of the app height (falls back to 1% of the screen height).
+         Components size themselves with clamp(..., N * var(--u), ...) so
+         everything fits the screen height without scrolling. */
 .app-container {
+  --u: 1vh;
+  --gnb-h: clamp(48px, calc(7 * var(--u)), 60px);
   width: 100%;
-  min-width: 600px;
   max-width: 600px;
-  height: 100vh;
+  height: calc(100vh - 32px);
+  height: calc(100dvh - 32px);
   max-height: 850px;
   background-color: var(--bg-app);
   position: relative;
@@ -128,9 +149,49 @@ button {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
+@supports (height: 1dvh) {
+  .app-container {
+    --u: 1dvh;
+  }
+}
+
+@supports (height: 1cqh) {
+  .app-container {
+    container-type: size;
+    --u: 1cqh;
+  }
+}
+
+/* Phones / narrow windows: fill the whole screen */
+@media (max-width: 640px) {
+  .app-container {
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.app-main {
+  flex: 1;
+  min-height: 0;
+  padding-top: var(--gnb-h);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.app-main::-webkit-scrollbar {
+  display: none;
+}
+
 /* Sticky GNB */
 .sticky-gnb {
-  height: 60px;
+  height: var(--gnb-h);
   width: 100%;
   display: flex;
   justify-content: space-between;

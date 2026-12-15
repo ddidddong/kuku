@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { fit, fitW } from '../utils/fit';
 import { soundManager } from '../utils/soundManager';
 
 export default function AdditionMode({ onBack }) {
@@ -139,6 +140,7 @@ const styles = {
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
+        minHeight: 0,
         position: 'relative' // For absolute popup
     },
     okPopup: {
@@ -167,7 +169,7 @@ const styles = {
         display: 'flex',
         justifyContent: 'center',
         gap: '0.8rem',
-        padding: '1rem',
+        padding: `${fit('0.5rem', 1.8, '1rem')} 1rem`,
     },
     levelBtn: {
         padding: '0.5rem 1.2rem',
@@ -185,15 +187,17 @@ const styles = {
     },
     playArea: {
         flex: 1,
+        minHeight: 0,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: '2rem'
+        // leave room under the numbers for the dots
+        padding: `${fit('0.5rem', 2, '2rem')} 0.75rem ${fit('3.5rem', 12, '6.5rem')}`
     },
     equationRow: {
         display: 'flex',
         alignItems: 'center',
-        gap: '1rem',
+        gap: fitW('0.3rem', 2, 2.5, '1rem'),
         width: '100%',
         justifyContent: 'center'
     },
@@ -203,37 +207,38 @@ const styles = {
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
-        minWidth: '70px',
-        height: '90px' // Match slot height for perfect alignment
+        minWidth: fitW('52px', 9, 16, '70px'),
+        height: fitW('64px', 11, 22, '90px') // Match slot height for perfect alignment
     },
     numberText: {
-        fontSize: '4rem',
+        fontSize: fitW('2.6rem', 8, 13, '4rem'),
         color: 'var(--text-main)',
         lineHeight: 1
     },
     operator: {
-        fontSize: '3rem',
+        fontSize: fitW('2rem', 6, 10, '3rem'),
         color: 'var(--border-color)',
         fontWeight: '900'
     },
     dotContainer: {
         display: 'flex',
         flexWrap: 'wrap',
-        gap: '6px',
-        width: '70px',
+        gap: fit('4px', 0.7, '6px'),
+        width: fitW('52px', 9, 16, '70px'),
         justifyContent: 'center',
         position: 'absolute',
         top: '100%',
         marginTop: '0.5rem'
     },
     dot: {
-        width: '12px',
-        height: '12px',
+        width: fit('8px', 1.4, '12px'),
+        height: fit('8px', 1.4, '12px'),
         borderRadius: '50%' // Flat solid dots, no outline
     },
     slot: {
-        width: '90px',
-        height: '90px',
+        width: fitW('64px', 11, 22, '90px'),
+        height: fitW('64px', 11, 22, '90px'),
+        flexShrink: 0,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
@@ -250,15 +255,15 @@ const styles = {
     optionsArea: {
         display: 'flex',
         justifyContent: 'center',
-        gap: '1.5rem',
-        padding: '2rem',
+        gap: fitW('0.6rem', 3, 4, '1.5rem'),
+        padding: `${fit('0.8rem', 3, '2rem')} 1rem`,
         borderTop: 'var(--border-width) solid var(--border-color)',
         backgroundColor: 'var(--color-pastel-orange)'
     },
     optionChip: {
-        width: '75px',
-        height: '75px',
-        fontSize: '2.5rem',
+        width: fitW('54px', 9.5, 18, '75px'),
+        height: fitW('54px', 9.5, 18, '75px'),
+        fontSize: fitW('1.7rem', 5, 8, '2.5rem'),
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',

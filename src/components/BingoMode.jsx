@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { fit, fitW } from '../utils/fit';
 import { soundManager } from '../utils/soundManager';
 
 export default function BingoMode({ onBack }) {
@@ -152,7 +153,7 @@ export default function BingoMode({ onBack }) {
             </div>
 
             {isBingo && (
-                <div style={{ textAlign: 'center', padding: '1rem', zIndex: 10 }}>
+                <div style={{ textAlign: 'center', padding: `0 1rem ${fit('0.6rem', 2, '1rem')}`, zIndex: 10, flexShrink: 0 }}>
                     <button className="btn-flat animate-bounce-jelly" style={styles.replayBtn} onClick={initGame}>
                         다시 하기
                     </button>
@@ -165,17 +166,19 @@ export default function BingoMode({ onBack }) {
 const styles = {
     container: {
         flex: 1,
+        minHeight: 0,
         display: 'flex',
         flexDirection: 'column',
     },
     questionArea: {
-        padding: '2rem 2rem 1rem 2rem',
+        padding: `${fit('0.8rem', 3, '2rem')} 1rem ${fit('0.4rem', 1.5, '1rem')}`,
+        flexShrink: 0,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
     },
     questionBox: {
-        padding: '1rem 3rem',
+        padding: `${fit('0.2rem', 1, '1rem')} ${fit('1.5rem', 5, '3rem')}`,
         backgroundColor: 'var(--color-pastel-pink)',
         display: 'flex',
         justifyContent: 'center',
@@ -183,7 +186,8 @@ const styles = {
         transform: 'rotate(-2deg)'
     },
     questionValue: {
-        fontSize: '3.5rem',
+        fontSize: fit('2.2rem', 6, '3.5rem'),
+        lineHeight: 1.4,
         color: 'var(--text-main)'
     },
     boardArea: {
@@ -191,28 +195,29 @@ const styles = {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: '0 1rem 2rem 1rem'
+        minHeight: 0,
+        padding: `${fit('0.2rem', 1, '0.5rem')} 1rem ${fit('0.6rem', 3, '2rem')}`
     },
     grid: {
         display: 'grid',
         gridTemplateColumns: 'repeat(3, 1fr)',
-        gap: '0.8rem',
-        padding: '1.5rem',
+        gap: fit('0.45rem', 1.4, '0.8rem'),
+        padding: fit('0.7rem', 2.4, '1.5rem'),
         backgroundColor: 'var(--color-pastel-purple)',
         borderRadius: 'var(--border-radius-lg)',
         border: '4px solid var(--border-color)',
         boxShadow: 'var(--shadow-flat)'
     },
     cellBtn: {
-        width: '90px',
-        height: '90px',
+        width: fitW('58px', 11, 22, '90px'),
+        height: fitW('58px', 11, 22, '90px'),
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
         backgroundColor: '#fff'
     },
     cellText: {
-        fontSize: '3rem',
+        fontSize: fitW('1.8rem', 5.5, 10, '3rem'),
         color: 'var(--text-main)'
     },
     cellMatched: {
@@ -222,7 +227,7 @@ const styles = {
         boxShadow: 'inset 4px 4px 0px rgba(0,0,0,0.1)'
     },
     stampIcon: {
-        fontSize: '4rem',
+        fontSize: fitW('2.4rem', 7, 13, '4rem'),
         WebkitTextStroke: '3px var(--color-point-magenta)'
     },
     cellWrong: {
@@ -230,8 +235,8 @@ const styles = {
         animation: 'bounce-jelly 0.3s ease'
     },
     replayBtn: {
-        padding: '1rem 2.5rem',
-        fontSize: '1.5rem',
+        padding: `${fit('0.5rem', 1.6, '1rem')} 2.5rem`,
+        fontSize: fit('1.2rem', 3, '1.5rem'),
         backgroundColor: 'var(--color-point-yellow)'
     }
 };

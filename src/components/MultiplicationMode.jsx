@@ -1,4 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { fit, fitW } from '../utils/fit';
+
+// Space between the snack containers (px)
+const PLATE_GAP_X = 12;
+const PLATE_GAP_Y = 6;
 import { soundManager } from '../utils/soundManager';
 
 export default function MultiplicationMode({ onBack }) {
@@ -10,6 +15,20 @@ export default function MultiplicationMode({ onBack }) {
     const [options, setOptions] = useState([]);
     const [showOk, setShowOk] = useState(false);
     const [snack, setSnack] = useState('apple');
+
+    // Measure the picture area so the containers can be sized to fit the screen height
+    const illustrationRef = useRef(null);
+    const [area, setArea] = useState(null);
+    useEffect(() => {
+        const el = illustrationRef.current;
+        if (!el || typeof ResizeObserver === 'undefined') return;
+        const ro = new ResizeObserver(([entry]) => {
+            const { width, height } = entry.contentRect;
+            setArea((prev) => (prev && prev.w === width && prev.h === height ? prev : { w: width, h: height }));
+        });
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
 
     const generateQuestion = (forcedLevel) => {
         const activeLevel = forcedLevel || level;
@@ -61,11 +80,12 @@ export default function MultiplicationMode({ onBack }) {
     const renderVisuals = () => {
         const displayGroups = Math.min(num2, 9);
         const itemsPerPlate = Math.min(num1, 9);
+        const fitted = plateSize(displayGroups, area);
 
         return (
-            <div style={styles.visualContainer}>
+            <div style={{ ...styles.visualContainer, maxWidth: fitted.rowWidth }}>
                 {Array.from({ length: displayGroups }).map((_, i) => (
-                    <div key={`${snack}-${i}`} style={{ ...styles.basket, ...plateSize(displayGroups) }} className="animate-pop-fast">
+                    <div key={`${snack}-${i}`} style={{ ...styles.basket, width: fitted.size, height: fitted.size }} className="animate-pop-fast">
                         <SnackPlate kind={snack} count={itemsPerPlate} />
                     </div>
                 ))}
@@ -102,7 +122,7 @@ export default function MultiplicationMode({ onBack }) {
             <div style={styles.playArea}>
 
                 {/* Visual Representation Area */}
-                <div style={styles.illustrationArea}>
+                <div ref={illustrationRef} style={styles.illustrationArea}>
                     {renderVisuals()}
                 </div>
 
@@ -150,6 +170,7 @@ export default function MultiplicationMode({ onBack }) {
 const styles = {
     container: {
         flex: 1,
+        minHeight: 0,
         display: 'flex',
         flexDirection: 'column',
         position: 'relative'
@@ -179,7 +200,8 @@ const styles = {
     tableSelector: {
         display: 'flex',
         gap: '0.8rem',
-        padding: '1rem',
+        padding: `${fit('0.5rem', 1.8, '1rem')} 1rem`,
+        flexShrink: 0,
         overflowX: 'auto',
         msOverflowStyle: 'none',
         scrollbarWidth: 'none',
@@ -207,20 +229,23 @@ const styles = {
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: '1rem 2rem'
+        minHeight: 0,
+        padding: `${fit('0.25rem', 1, '1rem')} 1rem`
     },
     illustrationArea: {
         flex: 1,
+        minHeight: 0,
+        overflow: 'hidden',
         width: '100%',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        marginBottom: '2rem'
+        marginBottom: fit('0.4rem', 2, '2rem')
     },
     visualContainer: {
         display: 'flex',
         flexWrap: 'wrap',
-        gap: '0.4rem 0.8rem',
+        gap: `${PLATE_GAP_Y}px ${PLATE_GAP_X}px`,
         justifyContent: 'center',
         maxWidth: '520px'
     },
@@ -230,31 +255,33 @@ const styles = {
     equationRow: {
         display: 'flex',
         alignItems: 'center',
-        gap: '0.8rem',
+        gap: fitW('0.4rem', 1.6, 2.5, '0.8rem'),
         width: '100%',
         justifyContent: 'center',
-        marginBottom: '2rem'
+        flexShrink: 0,
+        marginBottom: fit('0.4rem', 2, '2rem')
     },
     numberBox: {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        height: '90px' // Match slot height
+        height: fitW('60px', 10.5, 22, '90px') // Match slot height
     },
     numberText: {
-        fontSize: '4.5rem',
+        fontSize: fitW('2.8rem', 8.5, 14, '4.5rem'),
         color: 'var(--text-main)',
         lineHeight: 1
     },
     operator: {
-        fontSize: '3.5rem',
+        fontSize: fitW('2.2rem', 6.5, 11, '3.5rem'),
         color: 'var(--border-color)',
         fontWeight: '900'
     },
     slot: {
-        width: '90px',
-        height: '90px',
+        width: fitW('60px', 10.5, 22, '90px'),
+        height: fitW('60px', 10.5, 22, '90px'),
+        flexShrink: 0,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
@@ -271,15 +298,16 @@ const styles = {
     optionsArea: {
         display: 'flex',
         justifyContent: 'center',
-        gap: '1.2rem',
-        padding: '2rem',
+        gap: fitW('0.6rem', 2.4, 4, '1.2rem'),
+        padding: `${fit('0.7rem', 2.6, '2rem')} 1rem`,
+        flexShrink: 0,
         borderTop: 'var(--border-width) solid var(--border-color)',
         backgroundColor: 'rgba(255,255,255,0.8)'
     },
     optionChip: {
-        width: '75px',
-        height: '75px',
-        fontSize: '2.5rem',
+        width: fitW('52px', 9, 18, '75px'),
+        height: fitW('52px', 9, 18, '75px'),
+        fontSize: fitW('1.6rem', 4.8, 8, '2.5rem'),
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
@@ -499,10 +527,26 @@ function ContainerFront({ kind }) {
     }
 }
 
-// Fewer groups get drawn bigger so the items stay large and easy to count
-function plateSize(groups) {
-    const px = groups <= 3 ? 160 : groups <= 6 ? 140 : 124;
-    return { width: `${px}px`, height: `${px}px` };
+// Fewer groups get drawn bigger so the items stay large and easy to count.
+// When the picture area is known, shrink the containers until every one fits
+// (picking the column count that gives the biggest containers).
+function plateSize(groups, area) {
+    const maxPx = groups <= 3 ? 160 : groups <= 6 ? 140 : 124;
+    let best = { size: maxPx, cols: Math.min(groups, 3) };
+    if (area && area.w > 0 && area.h > 0) {
+        best = { size: 0, cols: 1 };
+        for (let cols = 1; cols <= groups; cols++) {
+            const rows = Math.ceil(groups / cols);
+            const byW = (Math.min(area.w, 520) - PLATE_GAP_X * (cols - 1)) / cols;
+            const byH = (area.h - PLATE_GAP_Y * (rows - 1)) / rows;
+            const size = Math.min(maxPx, byW, byH);
+            // bigger wins; on a tie, use the wider layout (fewer rows)
+            if (size > best.size - 0.5) best = { size, cols };
+        }
+        best.size = Math.max(28, Math.floor(best.size));
+    }
+    const rowWidth = best.cols * best.size + (best.cols - 1) * PLATE_GAP_X + 1;
+    return { size: `${best.size}px`, rowWidth: `${rowWidth}px` };
 }
 
 function SnackPlate({ kind, count }) {

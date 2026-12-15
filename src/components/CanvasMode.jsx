@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { fit } from '../utils/fit';
 import { motion, AnimatePresence } from 'framer-motion';
 import { soundManager } from '../utils/soundManager';
 
@@ -255,37 +256,41 @@ export default function CanvasMode({ onBack }) {
 const styles = {
     container: {
         flex: 1,
+        minHeight: 0,
         display: 'flex',
         flexDirection: 'column',
     },
     header: {
-        padding: '1.5rem',
+        padding: `${fit('0.5rem', 2.5, '1.5rem')} 1rem ${fit('0.2rem', 1, '1rem')}`,
+        flexShrink: 0,
         textAlign: 'center',
     },
     title: {
-        fontSize: '2.5rem',
+        fontSize: fit('1.7rem', 4.5, '2.5rem'),
+        lineHeight: 1.3,
         fontWeight: '900',
         color: 'var(--text-main)',
-        marginBottom: '0.5rem',
+        marginBottom: fit('0.1rem', 0.6, '0.5rem'),
         WebkitTextStroke: '1px var(--border-color)',
         textShadow: '3px 3px 0px #fff'
     },
     subtitle: {
-        fontSize: '1.1rem',
+        fontSize: fit('0.9rem', 2.2, '1.1rem'),
         color: 'var(--text-main)',
         fontWeight: '700',
     },
     collectionPanel: {
-        padding: '1rem',
+        padding: `${fit('0.3rem', 1.2, '1rem')} 1rem`,
+        flexShrink: 0,
         display: 'flex',
         justifyContent: 'center',
     },
     grid: {
         display: 'flex',
         flexWrap: 'wrap',
-        gap: '0.8rem',
+        gap: fit('0.5rem', 1.4, '0.8rem'),
         justifyContent: 'center',
-        padding: '1.5rem',
+        padding: fit('0.7rem', 2.4, '1.5rem'),
         backgroundColor: '#fff',
         borderRadius: '30px',
         border: '3px solid var(--border-color)',
@@ -293,8 +298,8 @@ const styles = {
         maxWidth: '350px'
     },
     slot: {
-        width: '60px',
-        height: '60px',
+        width: fit('44px', 7, '60px'),
+        height: fit('44px', 7, '60px'),
         borderRadius: '50%',
         backgroundColor: 'var(--bg-app)',
         border: '2px dashed #ccc',
@@ -303,7 +308,7 @@ const styles = {
         alignItems: 'center',
         boxShadow: 'inset 2px 2px 5px rgba(0,0,0,0.05)',
         position: 'relative',
-        padding: '10px'
+        padding: fit('6px', 1.2, '10px')
     },
     questionMark: {
         fontSize: '1.5rem',
@@ -316,7 +321,7 @@ const styles = {
         justifyContent: 'center',
         alignItems: 'center',
         position: 'relative',
-        minHeight: '200px'
+        minHeight: fit('110px', 18, '200px')
     },
     mysteryBox: {
         display: 'flex',
@@ -348,11 +353,12 @@ const styles = {
         alignItems: 'center'
     },
     actionArea: {
-        padding: '2rem',
+        padding: `${fit('0.8rem', 3, '2rem')} 1.5rem`,
+        flexShrink: 0,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        gap: '1rem',
+        gap: fit('0.5rem', 1.6, '1rem'),
         backgroundColor: 'var(--bg-outer)',
         borderTop: 'var(--border-width) solid var(--border-color)',
         borderTopLeftRadius: '30px',
@@ -362,13 +368,13 @@ const styles = {
     drawBtn: {
         width: '100%',
         maxWidth: '300px',
-        padding: '1.2rem',
-        fontSize: '1.8rem',
+        padding: fit('0.6rem', 2, '1.2rem'),
+        fontSize: fit('1.35rem', 3.6, '1.8rem'),
         WebkitTextStroke: '1px var(--border-color)'
     },
     resetBtn: {
-        padding: '0.6rem 1.2rem',
-        fontSize: '1rem',
+        padding: `${fit('0.35rem', 1.1, '0.6rem')} 1.2rem`,
+        fontSize: fit('0.85rem', 2, '1rem'),
         backgroundColor: '#fff',
         color: 'var(--text-muted)',
         border: '2px solid #ddd',
