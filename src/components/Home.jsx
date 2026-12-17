@@ -9,7 +9,7 @@ export default function Home({ onSelectMode }) {
                 <img
                     src="logo-character.png"
                     alt="구구수학 캐릭터"
-                    style={{ height: fit('36px', 9, '80px'), width: 'auto', marginBottom: fit('2px', 1, '10px'), filter: 'drop-shadow(3px 3px 0px rgba(0,0,0,0.15))', transformOrigin: 'bottom center' }}
+                    style={{ height: fit('30px', 8, '80px'), width: 'auto', marginBottom: fit('2px', 1, '10px'), filter: 'drop-shadow(3px 3px 0px rgba(0,0,0,0.15))', transformOrigin: 'bottom center' }}
                     className="animate-bounce-jelly"
                 />
                 <img
@@ -95,7 +95,7 @@ const styles = {
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'center',
+        justifyContent: 'flex-start',
         padding: `${fit('0.6rem', 2.5, '2rem')} 1.25rem`,
         background: 'transparent',
         minHeight: 0,
@@ -104,6 +104,7 @@ const styles = {
         width: '100%'
     },
     header: {
+        marginTop: 'auto',
         textAlign: 'center',
         marginBottom: fit('0.6rem', 2.5, '2rem'),
         display: 'flex',
@@ -111,7 +112,7 @@ const styles = {
         alignItems: 'center'
     },
     mainLogo: {
-        height: fit('44px', 11, '95px'),
+        height: fit('36px', 10, '95px'),
         width: 'auto',
         maxWidth: '80%',
         objectFit: 'contain',
@@ -129,6 +130,7 @@ const styles = {
         border: '2px solid #333'
     },
     menuContainer: {
+        marginBottom: 'auto',
         display: 'flex',
         flexDirection: 'column',
         gap: fit('0.45rem', 1.4, '1rem')

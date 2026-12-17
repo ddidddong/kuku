@@ -136,6 +136,10 @@ button {
   --gnb-h: clamp(48px, calc(7 * var(--u)), 60px);
   width: 100%;
   max-width: 600px;
+  /* Keep the card portrait on short/wide windows (e.g. a laptop with the
+     browser zoomed in) so it never turns into a wide, cut-off landscape box. */
+  max-width: min(600px, max(340px, calc((100vh - 32px) * 0.75)));
+  max-width: min(600px, max(340px, calc((100dvh - 32px) * 0.75)));
   height: calc(100vh - 32px);
   height: calc(100dvh - 32px);
   max-height: 850px;
@@ -167,6 +171,7 @@ button {
   .app-container {
     height: 100vh;
     height: 100dvh;
+    max-width: none;
     max-height: none;
     border: none;
     border-radius: 0;
